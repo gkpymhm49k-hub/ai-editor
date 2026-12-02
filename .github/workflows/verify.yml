@@ -1,0 +1,14 @@
+name: Verificar AI Editor
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  verify:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar planejador
+        run: swift test
+      - name: Compilar aplicativo para iPad
+        run: >-
+          xcodebuild -project AIEditor.xcodeproj -scheme 'AI Editor'
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
