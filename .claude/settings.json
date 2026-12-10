@@ -1,0 +1,8 @@
+{
+  "model": "opusplan",
+  "advisorModel": "opus",
+  "effortLevel": "medium",
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  }
+}
